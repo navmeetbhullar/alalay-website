@@ -598,6 +598,24 @@ html.rail-h .ov .in.wide{
 html.rail-h #demoWrap{
   padding-bottom:calc(var(--rail-gutter-b) + env(safe-area-inset-bottom, 0px)) }
 
+/* PHONES: the bottom bar (dots, section label, Get Alalay) used to sit
+   straight on top of the section text while a section scrolled inside
+   itself. Now every overlay keeps the bar's band free (padding), its text
+   fades out just above the band (mask, fixed to the box, so scrolled text
+   fades instead of running under the dots), and a dark strip sits behind
+   the bar so it reads on any background. The band grows with the iPhone
+   safe area, so it also clears an in-app browser's bottom edge. */
+:root{ --dock-h: calc(124px + env(safe-area-inset-bottom, 0px)) }
+html.rail-h .ov{
+  padding-bottom:var(--dock-h);
+  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - var(--dock-h) - 18px), transparent calc(100% - var(--dock-h) + 10px));
+          mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - var(--dock-h) - 18px), transparent calc(100% - var(--dock-h) + 10px)) }
+html.rail-h .ov .in.wide{ padding-bottom:12px }
+html.rail-h body::after{
+  content:""; position:fixed; left:0; right:0; bottom:0; z-index:30;
+  height:var(--dock-h); pointer-events:none;
+  background:linear-gradient(to bottom, rgba(7,10,14,0) 0, rgba(7,10,14,.72) 38%, rgba(7,10,14,.88) 100%) }
+
 /* THE NAME. Wherever "Alalay" appears it is set in the logo's face, never
    respaced or restyled by its surroundings: no uppercase, no tracking. */
 .brand{
