@@ -1284,7 +1284,7 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
 .join .pick .lbl{ padding:0 }
 .join .choice{ display:flex; align-items:center; gap:10px; margin:0 0 8px; cursor:pointer;
   font-size:clamp(15px,1vw,19px); font-weight:650; letter-spacing:.020em; color:rgba(255,255,255,.92) }
-.join .choice input{ width:18px; height:18px; margin:0; accent-color:rgb(var(--accent)) }
+.join .pick .choice input[type="radio"]{ flex:none; width:18px; height:18px; margin:0; padding:0; border-radius:50%; accent-color:rgb(var(--accent)) }
 #ovJoin .secintro{ max-width:780px; margin:0 auto clamp(18px,1.6vw,28px) }
 .hint{ margin:-4px 0 clamp(14px,1.2vw,20px); font-size:clamp(12.5px,.85vw,15px); line-height:1.5;
   color:rgba(255,255,255,.42) }
@@ -1668,8 +1668,8 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
 
 <!-- 7.  THE WAITLIST, on its own K4 hold, a camera move later -->
 <div class="ov" id="ovJoin"><div class="in wide">
-  <h2 class="big">Try it now, or wait for the finished app.</h2>
-  <p class="secintro">A first test version of <span class="brand">Alalay</span> is live on the Microsoft Store. It is far from finished, but it can already do the basic jobs above. If you are happy to try something early and tell us what breaks, ask for the link. If not, join the waitlist and we will tell you when the finished app is ready.</p>
+  <h2 class="big">Try it now, or wait.</h2>
+  <p class="secintro">A first test version of <span class="brand">Alalay</span> is live on the Microsoft Store. It is early, but it already does the basic jobs above. Happy to try it and tell us what breaks? Ask for the link. Rather wait? Join the waitlist for the finished app.</p>
   <form class="join" id="joinForm" novalidate>
     <fieldset class="field pick">
       <legend class="lbl">What would you like?</legend>
