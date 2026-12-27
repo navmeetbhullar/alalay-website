@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>window.__errs=[];addEventListener("error",function(e){__errs.push((e.message||"?")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});addEventListener("unhandledrejection",function(e){__errs.push("rej "+e.reason)});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alalay: The Sidekick That Does Your Computer Work</title>
 <meta name="description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Try the test version or join the waitlist.">
@@ -1717,7 +1718,7 @@ setInterval(function(){
    'rect '+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+
    '\ncanvas '+cv.width+'x'+cv.height+' style.opacity='+cv.style.opacity+' css opacity='+cs.opacity+' display='+cs.display+' vis='+cs.visibility+
    '\nov opacity='+ocs.opacity+' introLens h='+ics.height+' filter='+ics.filter.slice(0,40)+
-   '\ncheckVisibility='+vis+' painted px='+px+' hosts? '+(typeof LensHost);
+   '\ncheckVisibility='+vis+' painted px='+px+' hosts? '+(typeof LensHost)+'\nERR '+__errs.slice(0,5).join(' | ')+' hidden='+document.hidden;
 },500);
 </script>
 <div id="spacer"></div>
