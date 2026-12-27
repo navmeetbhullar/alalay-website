@@ -158,13 +158,26 @@
     for (var k = 0; k < 3; k++) for (var j = 0; j < hosts.length; j++) hosts[j].m.update(dt / 3);
   }
 
+  function reset(h) {
+    h.m = new KIND[h.kind](h.cv, 'ready');
+    h.m.prog = h.prog;
+    if (h.eng !== 'ready') h.m.set(h.eng);
+    h.lastSet = now();
+  }
+
   function paint(t) {
     var drew = 0;
     for (var i = 0; i < hosts.length; i++) {
       var h = hosts[i], m = h.m;
       var o = (m.dimv === undefined || m.dimv === null ? 1 : m.dimv).toFixed(3);
       if (m.cv.style.opacity !== o) m.cv.style.opacity = o;
-      if (wantsDraw(h, t)) { m.draw(); m.drawnOnce = true; drew++; }
+      if (wantsDraw(h, t)) {
+        // One lens that fails to draw must not stop every other lens: an error
+        // here used to end the animation loop for the whole page. A lens whose
+        // numbers have gone bad is rebuilt in the same look and state.
+        try { m.draw(); m.drawnOnce = true; drew++; }
+        catch (e) { reset(h); }
+      }
     }
     return drew;
   }
@@ -172,7 +185,9 @@
   function frame(t) {
     raf = 0;
     if (!running) return;
-    var dt = Math.min(0.05, (t - last) / 1000); last = t;
+    // A frame's timestamp can come before the time last noted, and a negative
+    // step makes the springs grow instead of settle, so it is never below 0.
+    var dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = t;
     step(dt);
     var drew = paint(t);
     var busy = drew > 0 || hosts.some(function (h) { return h.seen && (h.eng === 'listen' || h.eng === 'work'); });
@@ -187,7 +202,7 @@
   function quiet() {
     tick = 0;
     if (!running || document.hidden) { running = false; return; }
-    var t = now(), left = Math.min(2, (t - last) / 1000); last = t;
+    var t = now(), left = Math.max(0, Math.min(2, (t - last) / 1000)); last = t;
     while (left > 0) { var dt = Math.min(1 / 60, left); step(dt); left -= dt; }
     if (hosts.some(function (h) { return wantsDraw(h, t); })) { calm = 0; last = now(); raf = requestAnimationFrame(frame); return; }
     paint(t);
