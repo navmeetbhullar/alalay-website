@@ -218,7 +218,22 @@
   }
 
   document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
-  addEventListener('resize', function () { hosts.forEach(function (h) { h.resize(); }); });
+  // Resize only a lens whose drawn size really changed, and not on every
+  // event: an iPhone fires resize again and again while its toolbar hides
+  // and shows during a scroll. Setting a canvas's width, even to the same
+  // value, throws its pixels away and makes a new buffer; doing that for
+  // every lens on every event is what ran the phone out of memory.
+  var resizeT = 0;
+  addEventListener('resize', function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function () {
+      var d = devicePixelRatio || 1;
+      hosts.forEach(function (h) {
+        var r = h.cv.getBoundingClientRect();
+        if (Math.abs(r.width * d - (h.m.W || 0)) > 1) h.resize(); else h.m.rect = r;
+      });
+    }, 200);
+  });
   addEventListener('scroll', function () { hosts.forEach(function (h) { h.m.rect = h.cv.getBoundingClientRect(); }); }, { passive: true });
   addEventListener('mousemove', function () { if (hosts.some(function (h) { return h.kind === 'eyes'; })) wake(); }, { passive: true });
 

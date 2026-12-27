@@ -3121,36 +3121,54 @@ window.addEventListener('mousemove', function(e){
 }, {passive:true});
 /* PHONES: shrink any section that is taller than the room above the
    bottom bar, so all of it shows on one screen with no inner scroll.
-   Measured on the .ov box itself (scrollHeight vs clientHeight), which no
-   fade or camera transform touches. Desktop is never zoomed. */
-function fitOverlays(){
-  var on = document.documentElement.classList.contains('rail-h');
-  var ovs = document.querySelectorAll('.ov');
-  for (var i = 0; i < ovs.length; i++){
-    var ov = ovs[i], el = ov.firstElementChild;
-    if (!el) continue;
-    el.style.zoom = '';
-    if (!on) continue;
-    var cs = getComputedStyle(ov);
-    var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-    var room = ov.clientHeight - pad;
-    if (room < 40) continue;
-    var z = 1;
-    for (var k = 0; k < 5 && ov.scrollHeight > ov.clientHeight + 1; k++){
-      var need = ov.scrollHeight - pad;
-      z = Math.max(0.5, z * room / need * 0.995);
-      el.style.zoom = z.toFixed(3);
-    }
-    while (ov.scrollHeight > ov.clientHeight + 1 && z > 0.5){
-      z = Math.max(0.5, z - 0.02); el.style.zoom = z.toFixed(3);
-    }
+   Uses a plain scale (widened first so text rewraps into the space), not
+   CSS zoom: zoom made iPhone Safari re-render every canvas and crash.
+   Runs only when the WIDTH changes (or fonts load / a question opens):
+   on an iPhone the toolbar hides and shows while you scroll, which fires
+   resize constantly, and that must not redo this work each time. The fit
+   is made with the toolbar showing, so it only gets roomier after. */
+function fitOne(ov){
+  var el = ov.firstElementChild;
+  if (!el) return;
+  var st = el.style;
+  st.transform = ''; st.transformOrigin = ''; st.width = ''; st.maxWidth = '';
+  st.flex = ''; st.marginBottom = '';
+  if (!document.documentElement.classList.contains('rail-h')) return;
+  var cs = getComputedStyle(ov);
+  var room = ov.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+  var h = el.offsetHeight, w = el.offsetWidth;
+  if (room < 40 || h <= room || !w) return;
+  var k = room / h, i;
+  st.flex = 'none'; st.maxWidth = 'none'; st.transformOrigin = '50% 0';
+  for (i = 0; i < 4; i++){
+    st.width = (w / k).toFixed(1) + 'px';
+    k = Math.min(1, room / el.offsetHeight);
   }
+  st.width = (w / k).toFixed(1) + 'px';
+  for (i = 0; i < 20 && k > 0.5 && el.offsetHeight * k > room; i++){
+    k = Math.max(0.5, k - 0.02); st.width = (w / k).toFixed(1) + 'px';
+  }
+  h = el.offsetHeight;
+  st.transform = 'scale(' + k.toFixed(4) + ')';
+  st.marginBottom = (-(1 - k) * h).toFixed(1) + 'px';
 }
-document.addEventListener('toggle', function(){ fitOverlays(); }, true);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitOverlays);
-window.addEventListener('load', fitOverlays);
-window.addEventListener('resize', function(){ layout(); railMeasure(); fitOverlays(); if(reduce.matches) nudge(); });
-if ('ResizeObserver' in window) new ResizeObserver(function(){ layout(); railMeasure(); fitOverlays(); if(reduce.matches) nudge(); }).observe(document.documentElement);
+var fitW = -1, fitTimer = 0;
+function fitOverlays(force){
+  var w = window.innerWidth;
+  if (force !== true && w === fitW) return;
+  fitW = w;
+  var ovs = document.querySelectorAll('.ov');
+  for (var i = 0; i < ovs.length; i++) fitOne(ovs[i]);
+}
+function fitSoon(){ clearTimeout(fitTimer); fitTimer = setTimeout(fitOverlays, 200); }
+document.addEventListener('toggle', function(e){
+  var ov = e.target && e.target.closest && e.target.closest('.ov');
+  if (ov) fitOne(ov);
+}, true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitOverlays(true); });
+window.addEventListener('load', function(){ fitOverlays(true); });
+window.addEventListener('resize', function(){ layout(); railMeasure(); fitSoon(); if(reduce.matches) nudge(); });
+if ('ResizeObserver' in window) new ResizeObserver(function(){ layout(); railMeasure(); fitSoon(); if(reduce.matches) nudge(); }).observe(document.documentElement);
 
 /* ==================================================================
    THE RAIL   (markup + CSS: rail-prototype.html, unchanged)
@@ -3230,7 +3248,7 @@ function initRail(){
 buildLensGrid();
 buildCalculator();
 buildCaptions();
-layout(); fitOverlays();
+layout(); fitOverlays(true);
 initLens();
 initUTM();
 wireForm();
