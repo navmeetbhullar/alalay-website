@@ -143,6 +143,10 @@
   function wantsDraw(h, t) {
     if (!visible(h, t)) return false;
     if (!h.m.W) { h.m.resize(); if (!h.m.W) return false; }
+    // The first draw after a lens shows is only LOOKED at here, never used up:
+    // needsDraw() spends it, and the quiet loop asks before the frame paints,
+    // so a lens that came into view after it went still (10 s) was never drawn.
+    if (!h.m.drawnOnce) return true;
     if (!h.m.needsDraw()) return false;
     if (h.eng === 'listen' || h.eng === 'work') return true;
     if (t - h.lastSet < 1500) return true;
@@ -160,7 +164,7 @@
       var h = hosts[i], m = h.m;
       var o = (m.dimv === undefined || m.dimv === null ? 1 : m.dimv).toFixed(3);
       if (m.cv.style.opacity !== o) m.cv.style.opacity = o;
-      if (wantsDraw(h, t)) { m.draw(); drew++; }
+      if (wantsDraw(h, t)) { m.draw(); m.drawnOnce = true; drew++; }
     }
     return drew;
   }
