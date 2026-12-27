@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alalay: The Sidekick That Does Your Computer Work</title>
-<meta name="description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Join the waitlist.">
+<meta name="description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Try the test version or join the waitlist.">
 <link rel="canonical" href="https://alalay-waitlist.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#070a0e">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Alalay">
 <meta property="og:url" content="https://alalay-waitlist.vercel.app/">
 <meta property="og:title" content="Alalay: The Sidekick That Does Your Computer Work">
-<meta property="og:description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Join the waitlist.">
+<meta property="og:description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Try the test version or join the waitlist.">
 <meta property="og:image" content="https://alalay-waitlist.vercel.app/brand/social/alalay-share-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Alalay_AI">
 <meta name="twitter:title" content="Alalay: The Sidekick That Does Your Computer Work">
-<meta name="twitter:description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Join the waitlist.">
+<meta name="twitter:description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Try the test version or join the waitlist.">
 <meta name="twitter:image" content="https://alalay-waitlist.vercel.app/brand/social/alalay-share-1200x630.png">
 <meta name="twitter:image:alt" content="The Alalay logo and name, with the line: A voice controlled desktop assistant">
 <!-- Structured data for search engines and AI answer engines. The FAQ is
@@ -67,7 +67,7 @@
    "publisher": {
     "@id": "https://alalay-waitlist.vercel.app/#org"
    },
-   "description": "Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done. It works in your own logged-in apps and browsers on your Windows PC, so you don't need any separate virtual computer. It is in development; join the waitlist to try it.",
+   "description": "Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done. It works in your own logged-in apps and browsers on your Windows PC, so you don't need any separate virtual computer. A first test version is on the Microsoft Store for testers.",
    "featureList": [
     "Voice or typed commands with a hotkey",
     "Opens Windows apps by name",
@@ -102,7 +102,7 @@
      "name": "Can I use it now?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not yet. It works on our own test laptop today. Join the waitlist and we will email you when you can try it."
+      "text": "Yes, as a tester. A first test version is live on the Microsoft Store. It is early and does the basic jobs, not everything yet. Ask for the link with the form on this page, or join the waitlist for the finished app."
      }
     },
     {
@@ -150,7 +150,7 @@
      "name": "Can it use websites?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It can search the web and read articles today. Clicking around inside websites is coming next."
+      "text": "Yes, some today. It writes blog posts in ChatGPT and posts them to Blogger, and it tests your own websites by opening, scrolling and clicking. Using any website is coming next."
      }
     },
     {
@@ -1280,6 +1280,12 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
 .join textarea{ display:block; resize:vertical; line-height:1.5 }
 .join .field input:not(.iti__search-input)::placeholder, .join .field textarea::placeholder{ color:rgba(255,255,255,.34) }
 .join .field input:not(.iti__search-input):focus-visible, .join .field textarea:focus-visible{ border-color:rgba(var(--accent),.7); box-shadow:0 0 0 3px rgba(var(--accent),.2) }
+.join .pick{ border:0; padding:0; min-width:0 }
+.join .pick .lbl{ padding:0 }
+.join .choice{ display:flex; align-items:center; gap:10px; margin:0 0 8px; cursor:pointer;
+  font-size:clamp(15px,1vw,19px); font-weight:650; letter-spacing:.020em; color:rgba(255,255,255,.92) }
+.join .choice input{ width:18px; height:18px; margin:0; accent-color:rgb(var(--accent)) }
+#ovJoin .secintro{ max-width:780px; margin:0 auto clamp(18px,1.6vw,28px) }
 .hint{ margin:-4px 0 clamp(14px,1.2vw,20px); font-size:clamp(12.5px,.85vw,15px); line-height:1.5;
   color:rgba(255,255,255,.42) }
 
@@ -1556,6 +1562,12 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
     <div class="ba-row ba-head" role="row">
       <span role="columnheader">The job</span><span role="columnheader">By hand</span>
       <span role="columnheader">With <span class="brand">Alalay</span>, you say</span><span role="columnheader">Status</span></div>
+    <div class="ba-row" role="row"><span role="cell" class="job">Write and post blog articles from a Google Sheet</span>
+      <span role="cell" class="hand">Copy each topic, ask ChatGPT, paste into Blogger, publish, paste the link back</span>
+      <span role="cell" class="say">&ldquo;Publish the pending topics&rdquo;</span><span role="cell"><span class="tag now">Works today</span></span></div>
+    <div class="ba-row" role="row"><span role="cell" class="job">Test your websites through the day</span>
+      <span role="cell" class="hand">Open each site, click around, check it works, again every hour, from other countries too</span>
+      <span role="cell" class="say">&ldquo;Test my site every hour between 9 and 6 on weekdays&rdquo;</span><span role="cell"><span class="tag now">Works today</span></span></div>
     <div class="ba-row" role="row"><span role="cell" class="job">Research a topic and save notes</span>
       <span role="cell" class="hand">Open browser, search, read pages, copy, open Notepad, paste, save</span>
       <span role="cell" class="say">&ldquo;Find today&rsquo;s top AI news and save it to my notes&rdquo;</span><span role="cell"><span class="tag now">Works today</span></span></div>
@@ -1564,7 +1576,7 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
       <span role="cell" class="say">&ldquo;Write today&rsquo;s plan in Notepad and save it as plan&rdquo;</span><span role="cell"><span class="tag now">Works today</span></span></div>
     <div class="ba-row" role="row"><span role="cell" class="job">Open your work apps</span>
       <span role="cell" class="hand">Click each app, one by one</span>
-      <span role="cell" class="say">&ldquo;Open my morning apps&rdquo;</span><span role="cell"><span class="tag part">Partly</span><small>Opens apps by name</small></span></div>
+      <span role="cell" class="say">&ldquo;Open my morning apps&rdquo;</span><span role="cell"><span class="tag now">Works today</span></span></div>
     <div class="ba-row" role="row"><span role="cell" class="job">Find a file from last week</span>
       <span role="cell" class="hand">Dig through folders, search, guess the name</span>
       <span role="cell" class="say">&ldquo;Find the invoice I saved last Tuesday&rdquo;</span><span role="cell"><span class="tag next">Coming next</span></span></div>
@@ -1573,7 +1585,7 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
       <span role="cell" class="say">&ldquo;Add this bill to Tally&rdquo;</span><span role="cell"><span class="tag next">Coming next</span></span></div>
     <div class="ba-row" role="row"><span role="cell" class="job">Learn a hard task in Tally or Excel</span>
       <span role="cell" class="hand">Search YouTube, pause, try, repeat</span>
-      <span role="cell" class="say">Teach mode points to where you click</span><span role="cell"><span class="tag next">Coming next</span></span></div>
+      <span role="cell" class="say">&ldquo;Where is the Save button?&rdquo; and it points to it</span><span role="cell"><span class="tag part">Being tested</span></span></div>
   </div>
 </div></div>
 
@@ -1600,29 +1612,39 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
   <h2 class="kick">Where it stands</h2>
   <div class="two">
     <div class="box does">
-      <h3>Works today</h3>
+      <h3>In the test version now</h3>
       <ul>
-        <li>Hold a key and speak, or type, and it does the task</li>
-        <li>Opens Windows apps by name, about 200 of them</li>
-        <li>Types into apps like Notepad and saves with the name you choose</li>
+        <li>Writes blog posts in ChatGPT and posts them to Blogger from your Google Sheet</li>
+        <li>Tests your websites on a schedule, even from other countries</li>
+        <li>Opens apps by name, or a whole set of your work apps at once</li>
+        <li>Types into apps and saves files with the name you choose</li>
         <li>Searches the web, reads the articles and writes notes</li>
-        <li>Handles tasks with several steps</li>
         <li>Checks every step and asks before anything risky</li>
+      </ul>
+    </div>
+    <div class="box does">
+      <h3>Built, being tested</h3>
+      <ul>
+        <li>One job across several apps</li>
+        <li>Changes Windows settings, like dark mode, when you ask</li>
+        <li>Reminders and timers</li>
+        <li>File jobs: Word to PDF, merge PDFs, tidy Downloads</li>
+        <li>Explains or translates text on screen, and points to buttons</li>
+        <li>Remembers a job you teach it</li>
       </ul>
     </div>
     <div class="box cannot">
       <h3>Coming next</h3>
       <ul>
-        <li>Working in the background while you use your PC</li>
-        <li>Clicking around inside websites</li>
-        <li>Saved routines for jobs you repeat</li>
-        <li>Tally and Excel data entry, and teach mode</li>
+        <li>Using any website, not just a few</li>
+        <li>Tally and Excel data entry</li>
         <li>Gmail, Outlook and Calendar</li>
-        <li>An app anyone can install</li>
+        <li>Working in the background while you use your PC</li>
+        <li>An app open to everyone</li>
       </ul>
     </div>
   </div>
-  <p class="secout small">Right now it runs on one Windows laptop in a test setup. Windows only for now.</p>
+  <p class="secout small">The test version is live on the Microsoft Store for testers. It is early, so expect rough edges. Windows only for now.</p>
 </div></div>
 
 <!-- 6b. QUESTIONS.  Real <details>, so every answer is real text a search
@@ -1633,21 +1655,27 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
   <div class="faq">
     <details class="qa"><summary><h3>What is <span class="brand">Alalay</span>?</h3></summary><p><span class="brand">Alalay</span> is the sidekick that does your computer work. Say the job, sit back, and it gets done. It works in your own logged-in apps and browsers on your Windows PC, so you don&rsquo;t need any separate virtual computer. It&rsquo;s built to learn a job once and do it for you again, every day.</p></details>
     <details class="qa"><summary><h3>How do you say <span class="brand">Alalay</span>?</h3></summary><p>ah-LAH-lie. It is a Filipino word for &ldquo;personal aide&rdquo;.</p></details>
-    <details class="qa"><summary><h3>Can I use it now?</h3></summary><p>Not yet. It works on our own test laptop today. Join the waitlist and we will email you when you can try it.</p></details>
+    <details class="qa"><summary><h3>Can I use it now?</h3></summary><p>Yes, as a tester. A first test version is live on the Microsoft Store. It is early and does the basic jobs, not everything yet. Ask for the link with the form on this page, or join the waitlist for the finished app.</p></details>
     <details class="qa"><summary><h3>Does it work on Mac?</h3></summary><p>Windows only for now. A Mac version is planned for later.</p></details>
     <details class="qa"><summary><h3>How is <span class="brand">Alalay</span> different from other AI tools?</h3></summary><p><span class="brand">Alalay</span> works in your own logged-in apps and browsers, so there is no separate virtual computer to set up. Normal clicks and typing need no AI, which keeps it cheaper. It checks every step and tells you honestly when something did not work.</p></details>
     <details class="qa"><summary><h3>Which AI does it use?</h3></summary><p><span class="brand">Alalay</span> is built to work with any AI model, not just one company&rsquo;s. Choosing your own AI, including a local one on your PC, is coming next.</p></details>
     <details class="qa"><summary><h3>Is my data private?</h3></summary><p>It reads the buttons and fields on your screen and does not send pictures of your computer to cloud AI unless it really needs to. It asks before anything risky. A fully local option, where nothing leaves your PC, is coming next.</p></details>
     <details class="qa"><summary><h3>Can it fill in Tally or Excel for me?</h3></summary><p>Not yet. Entering bills into Tally or Excel is coming next. Today it can open apps, type, save files and turn web research into notes.</p></details>
-    <details class="qa"><summary><h3>Can it use websites?</h3></summary><p>It can search the web and read articles today. Clicking around inside websites is coming next.</p></details>
+    <details class="qa"><summary><h3>Can it use websites?</h3></summary><p>Yes, some today. It writes blog posts in ChatGPT and posts them to Blogger, and it tests your own websites by opening, scrolling and clicking. Using any website is coming next.</p></details>
     <details class="qa"><summary><h3>How much will it cost?</h3></summary><p>Prices are not set yet. It is built to cost less than other AI tools that do computer work, because normal clicks and typing need no AI.</p></details>
   </div>
 </div></div>
 
 <!-- 7.  THE WAITLIST, on its own K4 hold, a camera move later -->
 <div class="ov" id="ovJoin"><div class="in wide">
-  <h2 class="big">Join the waitlist.</h2>
+  <h2 class="big">Try it now, or wait for the finished app.</h2>
+  <p class="secintro">A first test version of <span class="brand">Alalay</span> is live on the Microsoft Store. It is far from finished, but it can already do the basic jobs above. If you are happy to try something early and tell us what breaks, ask for the link. If not, join the waitlist and we will tell you when the finished app is ready.</p>
   <form class="join" id="joinForm" novalidate>
+    <fieldset class="field pick">
+      <legend class="lbl">What would you like?</legend>
+      <label class="choice"><input type="radio" name="want" value="test"> Send me the test version now</label>
+      <label class="choice"><input type="radio" name="want" value="wait" checked> Tell me when the finished app is ready</label>
+    </fieldset>
     <label class="field">
       <span class="lbl">Email</span>
       <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
@@ -1660,14 +1688,14 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
       <span class="lbl">What are you hoping <span class="brand">Alalay</span> solves for you? <span class="opt">optional</span></span>
       <textarea name="problem" rows="2" placeholder="Whatever's on your mind"></textarea>
     </label>
-    <p class="hint">It is not finished yet. I will email you when you can try it.</p>
+    <p class="hint">Testers get the Microsoft Store link by email. It is free while we test.</p>
     <input type="hidden" name="utm_source">
     <input type="hidden" name="utm_medium">
     <input type="hidden" name="utm_campaign">
     <input type="text" name="company" class="nope" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit">Join the waitlist</button>
+    <button type="submit">Sign me up</button>
     <p class="err" id="joinErr" hidden></p>
-    <p class="done" id="joinDone" hidden>You are on the list. I will email you when it is ready.</p>
+    <p class="done" id="joinDone" hidden>You are in. If you asked to test, I will email you the link soon. If not, I will email you when the finished app is ready.</p>
   </form>
   <p class="foot">
     <a href="https://x.com/Alalay_AI" target="_blank" rel="noopener noreferrer">Follow on X</a>
@@ -1963,17 +1991,16 @@ html.rail-h .rail .cue i:nth-child(2){ animation:cue-y 2.6s var(--ease-soft) .6s
     <span class="label">Questions</span>
     <span class="mark"><span class="dot"></span><span class="tag"><span class="w">Questions</span></span></span>
   </button>
-  <button class="item waitlist" data-band="JOIN" aria-label="Join the waitlist">
-    <span class="label">Join the waitlist</span>
+  <button class="item waitlist" data-band="JOIN" aria-label="Try it or join the waitlist">
+    <span class="label">Get Alalay</span>
     <span class="mark">
       <span class="indicator"><span class="ap">
         <span class="blades"></span><span class="iris"></span><span class="core"></span>
       </span></span>
-      <span class="tag"><span class="w">Join</span>
-        <span class="w">the</span>
-        <span class="w">waitlist</span></span>
+      <span class="tag"><span class="w">Get</span>
+        <span class="w">Alalay</span></span>
       <span class="cue" aria-hidden="true"><i></i><i></i></span>
-      <span class="peek" aria-hidden="true"><span class="w">Join the</span><span class="w">waitlist</span></span>
+      <span class="peek" aria-hidden="true"><span class="w">Get</span><span class="w">Alalay</span></span>
     </span>
   </button>
 </nav>
@@ -2967,6 +2994,11 @@ function wireForm(){
     e.preventDefault();
     var email=f.email.value.trim(), phone=readPhone(f);
     var problem=f.problem ? f.problem.value.trim() : '';
+    /* The tester / waitlist choice rides in the existing "problem" column,
+       so the Google Sheet script needs no change. */
+    var want=f.querySelector('input[name="want"]:checked');
+    var wantTag=(want && want.value==='test') ? '[Wants to test now]' : '[Waitlist]';
+    problem = problem ? (wantTag + ' ' + problem) : wantTag;
     err.hidden=true;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
       err.textContent='That email does not look right.'; err.hidden=false; return;

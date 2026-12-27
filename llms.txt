@@ -1,28 +1,34 @@
 # Alalay
 
-> Alalay (said ah-LAH-lie, a Filipino word for "personal aide") is the sidekick that does your computer work. Say the job, sit back, and it gets done. You hold a hotkey and say the job, and it opens your apps, clicks, types and saves on your Windows PC, in your own logged-in apps and browsers, so you don't need any separate virtual computer. It checks every step and tells you honestly if something did not work. It is in development: join the waitlist to try it.
+> Alalay (said ah-LAH-lie, a Filipino word for "personal aide") is the sidekick that does your computer work. Say the job, sit back, and it gets done. You hold a hotkey and say the job, and it opens your apps, clicks, types and saves on your Windows PC, in your own logged-in apps and browsers, so you don't need any separate virtual computer. It checks every step and tells you honestly if something did not work. A first test version is on the Microsoft Store for testers; ask for the link on the website, or join the waitlist for the finished app.
 
-## What works today
+## What works today (test version on the Microsoft Store)
 
-- Hold a hotkey and speak, or type, and it does the task
-- Opens Windows apps by name (about 200 are known)
+- Writes blog posts in ChatGPT and posts them to Blogger from your Google Sheet, then writes the status and live link back to the sheet
+- Tests your websites on a schedule (open, scroll, click a link, search, check something is visible), even from other countries
+- Opens Windows apps by name (about 200 are known), or a whole set of your work apps at once
 - Types into apps like Notepad and saves files with the name you choose
 - Searches the web, reads the articles and writes notes into Notepad
-- Handles tasks with several steps
-- Checks every step and shows it as Verified, Failed, Unverified or Blocked
-- Asks before anything risky, and you can answer out loud
+- Checks every step and asks before anything risky
 
-Today it runs on one Windows laptop in a test setup. It is not yet an app people can install.
+A first test version is live on the Microsoft Store for testers. It is early and does the basic jobs, not everything yet. Ask for the link on the website.
+
+## Built, being tested (not in the Store version yet)
+
+- One job across several apps
+- Changing Windows settings, like dark mode, when you ask
+- Reminders and timers
+- File jobs: Word to PDF, merge PDFs, tidy the Downloads folder
+- Explaining or translating text on screen, and pointing to buttons
+- Remembering a job you teach it
 
 ## Coming next (planned, not working yet)
 
-- Working in the background while you use your PC
-- Clicking around inside websites
-- Saved routines: jobs you repeat run without calling the AI, so they cost nothing
-- Data entry into Tally and Excel, and a teach mode that shows you where to click
+- Using any website, not just a few
+- Data entry into Tally and Excel
 - Connections to Gmail, Outlook and Calendar
-- Choosing any AI model, including a local one that runs on your own PC
-- An app anyone can install
+- Working in the background while you use your PC
+- An app open to everyone
 
 ## How it is different
 
