@@ -598,23 +598,15 @@ html.rail-h .ov .in.wide{
 html.rail-h #demoWrap{
   padding-bottom:calc(var(--rail-gutter-b) + env(safe-area-inset-bottom, 0px)) }
 
-/* PHONES: the bottom bar (dots, section label, Get Alalay) used to sit
-   straight on top of the section text while a section scrolled inside
-   itself. Now every overlay keeps the bar's band free (padding), its text
-   fades out just above the band (mask, fixed to the box, so scrolled text
-   fades instead of running under the dots), and a dark strip sits behind
-   the bar so it reads on any background. The band grows with the iPhone
-   safe area, so it also clears an in-app browser's bottom edge. */
-:root{ --dock-h: calc(124px + env(safe-area-inset-bottom, 0px)) }
-html.rail-h .ov{
-  padding-bottom:var(--dock-h);
-  -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - var(--dock-h) - 18px), transparent calc(100% - var(--dock-h) + 10px));
-          mask-image:linear-gradient(to bottom, #000 0, #000 calc(100% - var(--dock-h) - 18px), transparent calc(100% - var(--dock-h) + 10px)) }
-html.rail-h .ov .in.wide{ padding-bottom:12px }
-html.rail-h body::after{
-  content:""; position:fixed; left:0; right:0; bottom:0; z-index:30;
-  height:var(--dock-h); pointer-events:none;
-  background:linear-gradient(to bottom, rgba(7,10,14,0) 0, rgba(7,10,14,.72) 38%, rgba(7,10,14,.88) 100%) }
+/* PHONES: every section fits on one screen, above a thin bottom bar.
+   Nothing is faded, hidden or scrolled inside a section: the bar takes a
+   short band at the bottom (it grows with the iPhone safe area), each
+   section keeps out of that band, and fitOverlays() shrinks a section
+   that is still too tall (CSS zoom) until all of it fits. */
+:root{ --dock-h: calc(64px + env(safe-area-inset-bottom, 0px)) }
+html.rail-h{ --rail-gutter-b: 64px }
+html.rail-h .ov{ padding-top:12px; padding-bottom:var(--dock-h); overflow:hidden }
+html.rail-h .ov .in.wide{ padding-bottom:0 }
 
 /* THE NAME. Wherever "Alalay" appears it is set in the logo's face, never
    respaced or restyled by its surroundings: no uppercase, no tracking. */
@@ -1894,7 +1886,7 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
    <html>, which layout() sets at SCENE_AT, NOT a media query. ===== */
 html.rail-h .rail{
   right:auto; top:auto;
-  left:50%; bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  left:50%; bottom:calc(8px + env(safe-area-inset-bottom, 0px));
   transform:translateX(-50%);
   flex-direction:row; align-items:center;
   /* the gap is whatever SIX markers leave of the width, less 20px a side,
@@ -1902,9 +1894,9 @@ html.rail-h .rail{
      ran six past both edges of a phone (444px on a 390 screen). If a
      marker is added or removed, change the 6 and the 5 here. */
   gap:min(72px, calc((100vw - 40px - 6 * var(--mark)) / 5));
-  --mark:24px;
+  --mark:20px;
 }
-html.rail-h .rail .indicator{ --ind-scale:.414 }
+html.rail-h .rail .indicator{ --ind-scale:.345 }
 
 /* horizontal track: hairline through the markers' centre, gold fills L->R */
 html.rail-h .rail::before,html.rail-h .rail::after{ width:auto; right:auto; height:1px;
@@ -1922,9 +1914,9 @@ html.rail-h .rail .label{ display:none }   /* #9: no hover on this layout */
    transition, so there is no crossfade frame where two show). */
 html.rail-h .rail .tag{
   position:fixed; left:50%; right:auto; top:auto;
-  bottom:calc(50px + env(safe-area-inset-bottom, 0px));
+  bottom:calc(36px + env(safe-area-inset-bottom, 0px));
   transform:translateX(-50%); margin:0;
-  font-size:9.5px; letter-spacing:.12em;
+  font-size:9px; letter-spacing:.1em; padding:3px 9px;
   opacity:0; visibility:hidden; transition:none }
 html.rail-h .rail .tag .w{ display:inline }
 html.rail-h .rail:not(.at-top) .item.on .tag{ opacity:1; visibility:visible }
@@ -1935,7 +1927,7 @@ html.rail-h .rail.at-top .waitlist .tag{
      label is fixed-centred above the row like every other narrow tag. */
   left:50%; right:auto; top:auto;
   transform:translateX(-50%);
-  bottom:calc(54px + env(safe-area-inset-bottom, 0px));
+  bottom:calc(40px + env(safe-area-inset-bottom, 0px));
   font-size:clamp(14px, 4.6vw, 19px); font-weight:600;
   letter-spacing:.012em; text-transform:none;
   color:rgba(var(--accent),.98);
@@ -1960,7 +1952,8 @@ html.rail-h .rail .peek{
   text-transform:uppercase; color:rgba(var(--accent),.98);
   /* the same dark pill as every other rail label, so it reads on the sky */
   background:rgba(10,11,13,.72); border-radius:9px; padding:4px 7px }
-html.rail-h .rail .peek .w{ display:block }
+html.rail-h .rail .peek .w{ display:inline }
+html.rail-h .rail .peek{ padding:3px 7px; bottom:calc(100% + 5px) }
 html.rail-h .rail.at-top .peek,
 html.rail-h .rail .waitlist.on .peek{ visibility:hidden }
 
@@ -1968,7 +1961,7 @@ html.rail-h .rail .waitlist.on .peek{ visibility:hidden }
    down toward the row */
 html.rail-h .rail.at-top .waitlist .cue{
   position:fixed; right:auto; left:50%; margin-left:-9px; top:auto;
-  bottom:calc(40px + env(safe-area-inset-bottom, 0px)); width:18px; height:14px }
+  bottom:calc(28px + env(safe-area-inset-bottom, 0px)); width:18px; height:14px }
 html.rail-h .rail .cue i{ transform:rotate(135deg) }
 html.rail-h .rail .cue i:nth-child(1){ animation:cue-y 2.6s var(--ease-soft) infinite }
 html.rail-h .rail .cue i:nth-child(2){ animation:cue-y 2.6s var(--ease-soft) .6s infinite }
@@ -3125,8 +3118,38 @@ function upgradeImage(){
 window.addEventListener('mousemove', function(e){
   mx=e.clientX; my=e.clientY; if(reduce.matches) nudge();
 }, {passive:true});
-window.addEventListener('resize', function(){ layout(); railMeasure(); if(reduce.matches) nudge(); });
-if ('ResizeObserver' in window) new ResizeObserver(function(){ layout(); railMeasure(); if(reduce.matches) nudge(); }).observe(document.documentElement);
+/* PHONES: shrink any section that is taller than the room above the
+   bottom bar, so all of it shows on one screen with no inner scroll.
+   Measured on the .ov box itself (scrollHeight vs clientHeight), which no
+   fade or camera transform touches. Desktop is never zoomed. */
+function fitOverlays(){
+  var on = document.documentElement.classList.contains('rail-h');
+  var ovs = document.querySelectorAll('.ov');
+  for (var i = 0; i < ovs.length; i++){
+    var ov = ovs[i], el = ov.firstElementChild;
+    if (!el) continue;
+    el.style.zoom = '';
+    if (!on) continue;
+    var cs = getComputedStyle(ov);
+    var pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    var room = ov.clientHeight - pad;
+    if (room < 40) continue;
+    var z = 1;
+    for (var k = 0; k < 5 && ov.scrollHeight > ov.clientHeight + 1; k++){
+      var need = ov.scrollHeight - pad;
+      z = Math.max(0.5, z * room / need * 0.995);
+      el.style.zoom = z.toFixed(3);
+    }
+    while (ov.scrollHeight > ov.clientHeight + 1 && z > 0.5){
+      z = Math.max(0.5, z - 0.02); el.style.zoom = z.toFixed(3);
+    }
+  }
+}
+document.addEventListener('toggle', function(){ fitOverlays(); }, true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitOverlays);
+window.addEventListener('load', fitOverlays);
+window.addEventListener('resize', function(){ layout(); railMeasure(); fitOverlays(); if(reduce.matches) nudge(); });
+if ('ResizeObserver' in window) new ResizeObserver(function(){ layout(); railMeasure(); fitOverlays(); if(reduce.matches) nudge(); }).observe(document.documentElement);
 
 /* ==================================================================
    THE RAIL   (markup + CSS: rail-prototype.html, unchanged)
@@ -3206,7 +3229,7 @@ function initRail(){
 buildLensGrid();
 buildCalculator();
 buildCaptions();
-layout();
+layout(); fitOverlays();
 initLens();
 initUTM();
 wireForm();
@@ -3271,7 +3294,7 @@ reduce.addEventListener('change', function(){
 @media (prefers-reduced-motion:reduce){ #scrollCue{ animation:none } }
 /* narrow: the rail lives along the bottom, so lift the scroll cue clear
    of it (both only show at the very top). Same .rail-h key. */
-html.rail-h #scrollCue{ bottom:calc(124px + env(safe-area-inset-bottom, 0px)) }
+html.rail-h #scrollCue{ bottom:calc(100px + env(safe-area-inset-bottom, 0px)) }
 </style>
 <script>
 (function(){
