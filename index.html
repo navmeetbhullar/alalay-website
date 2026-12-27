@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>window.__errs=[];addEventListener("error",function(e){__errs.push((e.message||"?")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+":"+e.colno)});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alalay: The Sidekick That Does Your Computer Work</title>
 <meta name="description" content="Alalay is the sidekick that does your computer work. Say the job, sit back, and it gets done, in your own logged-in apps and browsers on Windows. Try the test version or join the waitlist.">
@@ -1705,6 +1706,8 @@ h2.kick{ max-width:none; line-height:1.4; margin:0 0 18px; letter-spacing:.2em }
   </p>
 </div></div>
 
+<pre id="dbg" style="position:fixed;left:0;top:0;z-index:99999;background:#000;color:#0f0;font-size:12px;margin:0;padding:4px;max-width:70vw;white-space:pre-wrap"></pre>
+<script>setInterval(function(){document.getElementById('dbg').textContent='ERR '+__errs.slice(0,4).join(' | ');},500);</script>
 <div id="spacer"></div>
 
 <!-- ================= THE RAIL  (rail-prototype.html) =================
