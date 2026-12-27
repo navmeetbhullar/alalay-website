@@ -1,6 +1,6 @@
 # Alalay
 
-> Alalay (said ah-LAH-lie, a Filipino word for "personal aide") is a voice assistant for Windows that does the work. You hold a hotkey and say what you want, and it opens your apps, clicks, types and saves on your own PC, with your own apps and logins. It checks every step and never shows a fake "done". It is in development: join the waitlist to try it.
+> Alalay (said ah-LAH-lie, a Filipino word for "personal aide") is the sidekick that does your computer work. Say the job, sit back, and it gets done. You hold a hotkey and say the job, and it opens your apps, clicks, types and saves on your Windows PC, in your own logged-in apps and browsers, so you don't need any separate virtual computer. It checks every step and tells you honestly if something did not work. It is in development: join the waitlist to try it.
 
 ## What works today
 
@@ -26,7 +26,7 @@ Today it runs on one Windows laptop in a test setup. It is not yet an app people
 
 ## How it is different
 
-Many AI tools only talk, reach a few apps through connectors, or run on a cloud computer. Alalay works on your own Windows PC with your own apps. It reads the app itself (its buttons and fields) and uses screenshots only as a backup, so it uses less AI per task. It checks every step and says so honestly when something did not work.
+Alalay works in your own logged-in apps and browsers on your own Windows PC, so there is no separate virtual computer to set up. It reads the app itself (its buttons and fields). Normal clicks and typing need no AI, so it costs less, and it does not send pictures of your computer to cloud AI unless it really needs to. It checks every step and says so honestly when something did not work.
 
 ## Who it helps most
 
